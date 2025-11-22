@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Дорожные знаки</title>
+    <!-- Подключение jQuery -->
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.14.1/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+    <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.js"></script>
+    <!-- Стили для Tooltip -->
+    <style>
+        .tooltip {
+            position: relative;
+        }
+        .tooltip .ui-tooltip {
+            position: absolute;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            padding: 5px;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Разметка изображений -->
+    <p>
+        <img src="../lab-4/img/signs/1 (11).svg" alt="Знак 5" class="tooltip" data-hint="<strong> Предупреждающие знаки </strong> <br /> <br /> Знак 1.10. Выезд на набережную">
+        <img src="../lab-4/img/signs/1 (18).svg" alt="Знак 5" class="tooltip" data-hint="<strong> Предупреждающие знаки </strong> <br /> <br /> Знак 1.15. Скользкая дорога">
+        <img src="../lab-4/img/signs/1 (26).svg" alt="Знак 5" class="tooltip" data-hint="<strong> Предупреждающие знаки </strong> <br /> <br /> Знак 1.21. Двустороннее движение">
+        <img src="../lab-4/img/signs/1 (32).svg" alt="Знак 5" class="tooltip" data-hint="<strong> Предупреждающие знаки </strong> <br /> <br /> Знак 1.27. Дикие животные">
+        <img src="../lab-4/img/signs/1 (34).svg" alt="Знак 5" class="tooltip" data-hint="<strong> Предупреждающие знаки </strong> <br /> <br /> Знак 1.29. Боковой ветер">
+        <img src="../lab-4/img/signs/1 (43).svg" alt="Знак 5" class="tooltip" data-hint="<strong> Знаки приоритета </strong> <br /> <br /> Знак 2.1. Главная дорога">
+        <img src="../lab-4/img/signs/1 (45).svg" alt="Знак 5" class="tooltip" data-hint="<strong> Знаки приоритета </strong> <br /> <br /> Знак 2.3.1. Пересечение со второстепенной дорогой"> 
+        <img src="../lab-4/img/signs/1 (47).svg" alt="Знак 5" class="tooltip" data-hint="<strong> Знаки приоритета </strong> <br /> <br /> Знак 2.5. Движение без остановки запрещено">
+        <img src="../lab-4/img/signs/1 (48).svg" alt="Знак 5" class="tooltip" data-hint="<strong> Знаки приоритета </strong> <br /> <br /> Знак 2.6. Преимущество встречного движения">
+        <img src="../lab-4/img/signs/1 (49).svg" alt="Знак 5" class="tooltip" data-hint="<strong> Знаки приоритета </strong> <br /> <br /> Знак 2.7. Преимущество перед встречным движением">
+        <img src="../lab-4/img/signs/1 (53).svg" alt="Знак 5" class="tooltip" data-hint="<strong> Запрещающие знаки </strong> <br /> <br /> Знак 3.4. Движение грузовых автомобилей запрещено">
+        <img src="../lab-4/img/signs/1 (56).svg" alt="Знак 5" class="tooltip" data-hint="<strong> Запрещающие знаки </strong> <br /> <br /> Знак 3.7. Движение с прицепом запрещено">
+        <img src="../lab-4/img/signs/1 (59).svg" alt="Знак 5" class="tooltip" data-hint="<strong> Запрещающие знаки </strong> <br /> <br /> Знак 3.10. Движение пешеходов запрещено">
+        <img src="../lab-4/img/signs/1 (62).svg" alt="Знак 5" class="tooltip" data-hint="<strong> Запрещающие знаки </strong> <br /> <br /> Знак 3.13. Ограничение высоты">
+        <img src="../lab-4/img/signs/1 (71).svg" alt="Знак 5" class="tooltip" data-hint="<strong> Запрещающие знаки </strong> <br /> <br /> Знак 3.19. Разворот запрещен">
+    </p>
+    <!-- Скрипт для отображения подсказок -->
+    <script>
+        $(function () {
+            $(document).tooltip({
+                items: "img",
+                content: function () {
+                    var element = $(this);
+                    if (element.is("img")) {
+                        return element.data('hint');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
